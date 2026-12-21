@@ -1,6 +1,6 @@
 # YT Lite
 
-Extensión mínima para YouTube (Manifest V3, sin dependencias ni build) que aplica siempre los mismos ajustes. Unos 25 KB frente a los ~1,8 MB de Enhancer for YouTube.
+Extensión mínima para YouTube (Manifest V3, sin dependencias ni build) que aplica siempre los mismos ajustes. Unos 33 KB (iconos incluidos) frente a los ~1,8 MB de Enhancer for YouTube.
 
 ## Qué hace
 
