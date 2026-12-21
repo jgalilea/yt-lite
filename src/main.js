@@ -17,7 +17,7 @@
     channelVideos: true,   // al pulsar en un canal se abre su pestaña "Vídeos"
     originalTitles: true,  // títulos y descripciones sin traducción automática
     originalAudio: true,   // pista de audio original en vez del doblaje automático
-    hideThanks: true,      // oculta el botón "Gracias" (Super Thanks)
+    hideThanks: true,      // oculta Gracias, Hype, Unirse, Compartir, Clip y Descargar
     historyEntry: true,    // añade "Historial" al menú lateral
   };
 
@@ -491,19 +491,22 @@
   // =====================================================================
   // Botón "Gracias" (Super Thanks)
   // =====================================================================
-  const THANKS = /^(gracias|thanks)$/i;
+  // Botones bajo el vídeo y en la cabecera de canales que se ocultan por su texto.
+  const THANKS = /^(gracias|thanks|hype|dar hype|unirse|join|compartir|share|clip|crear clip|descargar|download|descargado|downloaded)$/i;
 
   function hideThanks() {
     if (!CONFIG.hideThanks) return;
-    // Botón visible bajo el vídeo
-    for (const b of document.querySelectorAll('ytd-watch-metadata #actions button')) {
+    // Botones visibles bajo el vídeo y en la cabecera del canal
+    for (const b of document.querySelectorAll('ytd-watch-metadata #actions button, yt-page-header-view-model button')) {
       if (THANKS.test(b.textContent.trim())) {
         const host = b.closest('yt-button-view-model, ytd-button-renderer') || b;
         host.style.display = 'none';
       }
     }
     // Opción dentro del menú "…" (los elementos del menú se reutilizan: se recalcula siempre)
-    for (const item of document.querySelectorAll('ytd-menu-popup-renderer ytd-menu-service-item-renderer')) {
+    for (const item of document.querySelectorAll(
+      'ytd-menu-popup-renderer ytd-menu-service-item-renderer, ytd-menu-popup-renderer ytd-menu-service-item-download-renderer'
+    )) {
       item.style.display = THANKS.test(item.textContent.trim()) ? 'none' : '';
     }
   }

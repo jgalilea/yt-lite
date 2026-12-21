@@ -13,7 +13,12 @@ Extensión mínima para YouTube (Manifest V3, sin dependencias ni build) que apl
 - Suscripciones como página de inicio (también al pulsar el logo).
 - Al pulsar un canal se abre su pestaña «Vídeos».
 - «Historial» en el menú lateral.
-- Oculta Shorts, tarjetas finales, chat de directos, búsqueda por voz y el botón «Gracias».
+- Oculta Shorts, chat de directos y búsqueda por voz.
+- Oculta lo social y comercial: publicaciones de la comunidad, Hype, «Unirse», «Gracias», tienda/productos y juegos.
+- Bajo el vídeo deja solo Me gusta/No me gusta y Guardar (sin Compartir, Clip ni Descargar).
+- Sin tarjetas finales ni cuadrícula de sugerencias al terminar el vídeo.
+- Sin barra de categorías, Mixes ni listas automáticas.
+- Menú lateral limpio: sin «Explorar», «Más de YouTube» ni pie legal.
 
 Los anuncios se dejan a un bloqueador externo (uBlock Origin, Brave Shields) y SponsorBlock.
 

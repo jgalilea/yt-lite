@@ -26,6 +26,50 @@ yt-tab-shape[tab-title="Shorts"] {
   display: none !important;
 }
 
+/* ===== Social: publicaciones de la comunidad, Hype, membresías ===== */
+ytd-post-renderer,
+ytd-backstage-post-thread-renderer,
+ytd-rich-item-renderer:has(ytd-post-renderer),
+ytd-rich-section-renderer:has(ytd-post-renderer),
+ytd-rich-section-renderer:has(ytd-backstage-post-thread-renderer),
+yt-tab-shape[tab-title="Publicaciones"],
+yt-tab-shape[tab-title="Comunidad"],
+yt-tab-shape[tab-title="Posts"],
+yt-tab-shape[tab-title="Community"],
+ytd-engagement-panel-section-list-renderer[target-id*="hype" i],
+#sponsor-button,
+ytd-membership-offer-renderer,
+ytd-rich-section-renderer:has(ytd-membership-offer-renderer) {
+  display: none !important;
+}
+
+/* ===== Compras: productos, merchandising, entradas, pestaña Tienda ===== */
+ytd-merch-shelf-renderer,
+ytd-ticket-shelf-renderer,
+ytd-product-list-header-renderer,
+ytd-engagement-panel-section-list-renderer[target-id*="shopping" i],
+ytd-engagement-panel-section-list-renderer[target-id*="product" i],
+yt-tab-shape[tab-title="Tienda"],
+yt-tab-shape[tab-title="Store"] {
+  display: none !important;
+}
+
+/* ===== Juegos (Playables) ===== */
+ytd-rich-section-renderer:has(a[href^="/playables"]),
+ytd-guide-entry-renderer:has(a[href^="/playables"]),
+ytd-mini-guide-entry-renderer:has(a[href^="/playables"]) {
+  display: none !important;
+}
+
+/* ===== Menú lateral: "Explorar", "Más de YouTube" y pie de enlaces legales ===== */
+ytd-guide-section-renderer:has(a[href^="/feed/trending"]),
+ytd-guide-section-renderer:has(a[href^="/gaming"]),
+ytd-guide-section-renderer:has(a[href^="https://studio.youtube.com"]),
+ytd-guide-section-renderer:has(a[href^="https://music.youtube.com"]),
+ytd-guide-renderer #footer {
+  display: none !important;
+}
+
 /* ===== Búsqueda por voz ===== */
 #voice-search-button,
 ytd-masthead #voice-search-button {
@@ -83,10 +127,36 @@ ytd-watch-metadata ytd-button-renderer:has(button[aria-label="Thanks"]) {
   fill: currentColor;
 }
 
-/* ===== Tarjetas finales y tarjetas informativas ===== */
+/* ===== Tarjetas finales, tarjetas informativas y cuadrícula al terminar ===== */
 .ytp-ce-element,
 .ytp-cards-teaser,
-.ytp-cards-button {
+.ytp-cards-button,
+.videowall-endscreen,
+.ytp-endscreen-content,
+.ytp-fullscreen-grid,
+.ytp-pause-overlay {
+  display: none !important;
+}
+
+/* ===== Botones Compartir / Clip / Descargar (el JS cubre los que van por texto) ===== */
+ytd-download-button-renderer {
+  display: none !important;
+}
+
+/* ===== Barra de categorías (excepto el orden en los canales: Recientes/Populares) ===== */
+ytd-browse:not([page-subtype="channels"]) ytd-feed-filter-chip-bar-renderer,
+ytd-search-header-renderer yt-chip-cloud-renderer,
+yt-related-chip-cloud-renderer {
+  display: none !important;
+}
+
+/* ===== Mixes y listas automáticas ===== */
+ytd-radio-renderer,
+ytd-compact-radio-renderer,
+ytd-rich-item-renderer:has(a[href*="start_radio=1"]),
+ytd-rich-item-renderer:has(a[href*="list=RD"]),
+yt-lockup-view-model:has(a[href*="start_radio=1"]),
+yt-lockup-view-model:has(a[href*="list=RD"]) {
   display: none !important;
 }
 
