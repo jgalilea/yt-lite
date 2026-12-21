@@ -1,41 +1,126 @@
-# YT Lite
+<div align="center">
+  <img src="icons/icon.svg" alt="YT Lite icon: an outlined red play triangle on a dark rounded square" width="96">
+  <h1>YT Lite</h1>
+  <p><strong>A calmer, minimal YouTube with your settings applied every time: no Shorts, no social clutter, original titles and audio.</strong></p>
+  <p><a href="#install"><strong>Install</strong></a> · <a href="#configuration">Configuration</a> · <a href="#limitations">Limitations</a></p>
+</div>
 
-Extensión mínima para YouTube (Manifest V3, sin dependencias ni build) que aplica siempre los mismos ajustes. Unos 33 KB (iconos incluidos) frente a los ~1,8 MB de Enhancer for YouTube.
+YT Lite is a small Manifest V3 browser extension for Brave and other Chromium browsers. It replaces a general-purpose extension like Enhancer for YouTube (about 1.8 MB) with only the tweaks that are always wanted: about 36 KB in total, icons included, with no dependencies, no build step and no extension permissions beyond running on `www.youtube.com`.
 
-## Qué hace
+Ads are left to a dedicated blocker (uBlock Origin or Brave Shields) and sponsor segments to SponsorBlock, so YT Lite doesn't duplicate them.
 
-- Calidad 1080p (o la mejor por debajo si no hay 1080p).
-- Velocidad 1.4× al empezar cada vídeo, con botón propio en el reproductor: rueda del ratón ±0.1, clic para alternar 1× / 1.4×.
-- Volumen 60 % al empezar cada vídeo.
-- Modo cine y tema oscuro por defecto.
-- Botón de imagen en imagen (PiP).
-- Títulos, descripciones y pista de audio en el idioma original (sin traducción ni doblaje automático).
-- Suscripciones como página de inicio (también al pulsar el logo).
-- Al pulsar un canal se abre su pestaña «Vídeos».
-- «Historial» en el menú lateral.
-- Oculta Shorts, chat de directos y búsqueda por voz.
-- Oculta lo social y comercial: publicaciones de la comunidad, Hype, «Unirse», «Gracias», tienda/productos y juegos.
-- Bajo el vídeo deja solo Me gusta/No me gusta y Guardar (sin Compartir, Clip ni Descargar).
-- Sin tarjetas finales ni cuadrícula de sugerencias al terminar el vídeo.
-- Sin barra de categorías, Mixes ni listas automáticas.
-- Menú lateral limpio: sin «Explorar», «Más de YouTube» ni pie legal.
+## What it does
 
-Los anuncios se dejan a un bloqueador externo (uBlock Origin, Brave Shields) y SponsorBlock.
+### Playback
 
-## Instalar (Brave / Chrome)
+- **1080p by default.** If a video has no 1080p, it picks the best quality below it.
+- **1.4× speed at the start of every video**, and still adjustable: YouTube's own menu and shortcuts work, and YT Lite adds a speed button to the player. Scroll over it to change speed in 0.1 steps (0.25× to 4×), click it to switch between 1× and 1.4×. After a mid-roll ad, your chosen speed comes back. Live streams are left at normal speed.
+- **60 % volume at the start of every video**, which you can change while it plays.
+- **Theater mode** and **dark theme** by default.
+- **Picture-in-picture button** in the player controls.
+- **Original language everywhere.** Video titles, descriptions and the audio track stay in the language the video was made in, instead of YouTube's automatic translations and AI dubbing.
 
-1. `git clone https://github.com/jgalilea/yt-lite`
-2. Abre `brave://extensions` y activa **Modo desarrollador**.
-3. **Cargar descomprimida** → elige la carpeta `yt-lite`.
+### Navigation
 
-## Actualizar
+- **Subscriptions is the home page.** Opening `youtube.com` or clicking the logo takes you there. The "Inicio" (Home) entry in the side menu still opens the regular home feed.
+- **Channels open on their Videos tab** when you click a channel name or avatar.
+- **"Historial" (History) entry** in the side menu, right below Subscriptions, in both the compact and the expanded menu.
+- **Shorts links open as normal videos** (`/shorts/ID` becomes `/watch?v=ID`).
+
+### Hidden
+
+| Area | What disappears |
+|---|---|
+| Shorts | Shelves, Shorts in feeds and search, the menu entry and the channel tab |
+| Social | Community posts, Hype, "Unirse" (Join), "Gracias" (Thanks), membership offers, live chat |
+| Shopping | Products, merch, tickets and the channel "Tienda" (Store) tab |
+| Below the video | "Compartir" (Share), "Clip" and "Descargar" (Download); only like/dislike and Save remain |
+| Player | End-screen cards, info cards and the suggestions grid at the end of a video |
+| Feeds | The category chip bar, Mixes and auto-generated playlists, Playables (games) |
+| Header and menu | Voice search, the "Explore" and "More from YouTube" sections and the legal footer |
+
+Comments are left alone. The sort chips on a channel's Videos tab (Latest, Popular, Oldest) are kept, because they are useful.
+
+## Install
+
+YT Lite isn't published in an extension store. You load it straight from its folder.
+
+1. Get the code:
+
+   ```sh
+   git clone https://github.com/jgalilea/yt-lite
+   ```
+
+2. Open `brave://extensions` (or `chrome://extensions`) and turn on **Developer mode**.
+3. Click **Load unpacked** and select the `yt-lite` folder.
+4. Reload any open YouTube tabs.
+
+The dark theme is stored in YouTube's preferences cookie. If the first page you open is still light, reload it once.
+
+## Updating
 
 ```sh
 cd yt-lite && git pull
 ```
 
-Después, en `brave://extensions`, pulsa ↻ en YT Lite y recarga las pestañas de YouTube.
+Then click the reload button (↻) on YT Lite in `brave://extensions` and reload your YouTube tabs. There's no need to remove and re-add it.
 
-## Configuración
+## Configuration
 
-Todos los ajustes están en el bloque `CONFIG` al principio de [`src/main.js`](src/main.js).
+Behaviour is set in the `CONFIG` block at the top of [`src/main.js`](src/main.js). Edit it, then reload the extension as in [Updating](#updating).
+
+| Setting | Default | What it does |
+|---|---|---|
+| `quality` | `'hd1080'` | Highest quality to pick (`'hd720'`, `'hd1440'`, `'hd2160'`…) |
+| `speed` | `1.4` | Speed at the start of each video |
+| `speedStep` | `0.1` | Step when scrolling over the speed button |
+| `speedMin` / `speedMax` | `0.25` / `4` | Limits for the speed button |
+| `volume` | `60` | Volume (0–100) at the start of each video |
+| `theater` | `true` | Theater mode by default |
+| `dark` | `true` | Dark theme |
+| `pip` | `true` | Picture-in-picture button |
+| `shortsToWatch` | `true` | Open Shorts links as normal videos |
+| `homeToSubs` | `true` | `youtube.com` and the logo go to Subscriptions |
+| `channelVideos` | `true` | Channels open on their Videos tab |
+| `originalTitles` | `true` | Original titles and descriptions |
+| `originalAudio` | `true` | Original audio track instead of dubbing |
+| `hideThanks` | `true` | Hide Thanks, Hype, Join, Share, Clip and Download |
+| `historyEntry` | `true` | Add History to the side menu |
+
+Everything in the [Hidden](#hidden) table except those buttons is plain CSS in [`src/style.css`](src/style.css). Each block has a comment; delete a block to bring that element back.
+
+## Privacy
+
+- The extension asks for no permissions. It only runs on `https://www.youtube.com/*`.
+- It keeps no data of its own and talks to no server other than YouTube. The one network request it makes is to YouTube's own public `oembed` endpoint, to get the original title of videos shown in lists. The original title and description of the video you're watching come from data the player already has.
+- It sets two YouTube cookies on `youtube.com`, the same ones YouTube sets when you change these options yourself: `PREF` (dark theme) and `wide` (theater mode).
+
+## Limitations
+
+- **YouTube changes its page often.** Hiding things depends on YouTube's element names, so after a redesign something may reappear. When that happens, the fix is usually a selector in `src/style.css`.
+- **Some buttons are matched by their text.** Thanks, Hype, Join, Share, Clip and Download have no stable identifier, so they are recognised by their label in Spanish or English only. With YouTube in another language they stay visible.
+- **The Videos tab is found by its name** ("Vídeos" or "Videos"). If it can't be found, YT Lite loads the channel's `/videos` page directly, which is slower.
+- **Original audio uses YouTube's internal player API**, which is undocumented and could change.
+- **Titles in lists are fixed one request at a time** (at most 4 in parallel, cached per tab), so they can briefly show the translated title first.
+- Developer-mode extensions can make the browser show an occasional reminder banner. It's harmless.
+
+## Project layout
+
+```
+manifest.json     Extension manifest (Manifest V3)
+src/main.js       Player settings, redirects, original titles/audio, added buttons
+src/style.css     Everything that's hidden, plus styles for the added buttons
+icons/            Icon source (icon.svg) and the PNG sizes the browser uses
+```
+
+`main.js` runs in the page's own context (`"world": "MAIN"`) so it can use YouTube's player API, and it follows YouTube's in-page navigation through its `yt-navigate-finish` event instead of polling.
+
+To regenerate the PNG icons after editing `icons/icon.svg`:
+
+```sh
+for s in 16 32 48 128; do rsvg-convert -w $s -h $s icons/icon.svg -o icons/icon-$s.png; done
+```
+
+## License
+
+No license has been chosen yet.
