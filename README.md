@@ -5,7 +5,7 @@
   <p><a href="#install"><strong>Install</strong></a> · <a href="#configuration">Configuration</a> · <a href="#limitations">Limitations</a></p>
 </div>
 
-YT Lite is a small Manifest V3 browser extension for Brave and other Chromium browsers. It replaces a general-purpose extension like Enhancer for YouTube (about 1.8 MB) with only the tweaks that are always wanted: about 36 KB in total, icons included, with no dependencies, no build step and no extension permissions beyond running on `www.youtube.com`.
+YT Lite is a small Manifest V3 browser extension for Brave and other Chromium browsers. It replaces a general-purpose extension like Enhancer for YouTube (about 1.8 MB) with only the tweaks that are always wanted: about 39 KB in total, icons included, with no dependencies, no build step and no extension permissions beyond running on `www.youtube.com`.
 
 Ads are left to a dedicated blocker (uBlock Origin or Brave Shields) and sponsor segments to SponsorBlock, so YT Lite doesn't duplicate them.
 
@@ -92,7 +92,8 @@ Everything in the [Hidden](#hidden) table except those buttons is plain CSS in [
 ## Privacy
 
 - The extension asks for no permissions. It only runs on `https://www.youtube.com/*`.
-- It keeps no data of its own and talks to no server other than YouTube. The one network request it makes is to YouTube's own public `oembed` endpoint, to get the original title of videos shown in lists. The original title and description of the video you're watching come from data the player already has.
+- It talks to no server other than YouTube. The one network request it makes is to YouTube's own public `oembed` endpoint, to get the original title of videos shown in lists. The original title and description of the video you're watching come from data the player already has.
+- Original titles are cached in `youtube.com`'s local storage (key `ytlite-titles`, at most 1,500 titles, each kept for 3 days), so revisiting a feed doesn't repeat the requests.
 - It sets two YouTube cookies on `youtube.com`, the same ones YouTube sets when you change these options yourself: `PREF` (dark theme) and `wide` (theater mode).
 
 ## Limitations
@@ -101,7 +102,7 @@ Everything in the [Hidden](#hidden) table except those buttons is plain CSS in [
 - **Some buttons are matched by their text.** Thanks, Hype, Join, Share, Clip and Download have no stable identifier, so they are recognised by their label in Spanish or English only. With YouTube in another language they stay visible.
 - **The Videos tab is found by its name** ("Vídeos" or "Videos"). If it can't be found, YT Lite loads the channel's `/videos` page directly, which is slower.
 - **Original audio uses YouTube's internal player API**, which is undocumented and could change.
-- **Titles in lists are fixed one request at a time** (at most 4 in parallel, cached per tab), so they can briefly show the translated title first.
+- **Titles in lists are fixed one request at a time** (at most 4 in parallel), so a video you haven't seen in the last 3 days can briefly show the translated title first.
 - Developer-mode extensions can make the browser show an occasional reminder banner. It's harmless.
 
 ## Project layout

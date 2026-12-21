@@ -342,6 +342,41 @@
   const queue = [];
   let active = 0;
 
+  // Caché persistente (localStorage de youtube.com) para no repetir peticiones entre
+  // recargas. Caduca a los 3 días por si el creador cambia el título.
+  const CACHE_KEY = 'ytlite-titles';
+  const CACHE_MAX = 1500;
+  const CACHE_TTL = 3 * 864e5;
+  const savedAt = new Map(); // videoId -> marca de tiempo
+  let saveTimer = 0;
+
+  function loadCache() {
+    if (!CONFIG.originalTitles) return;
+    try {
+      const now = Date.now();
+      for (const [id, title, ts] of JSON.parse(localStorage.getItem(CACHE_KEY) || '[]')) {
+        if (now - ts < CACHE_TTL) {
+          titleCache.set(id, title);
+          savedAt.set(id, ts);
+        }
+      }
+    } catch { /* caché corrupta o sin acceso: se ignora */ }
+  }
+
+  function saveCache() {
+    if (saveTimer) return;
+    saveTimer = setTimeout(() => {
+      saveTimer = 0;
+      const rows = [];
+      for (const [id, title] of titleCache) {
+        if (typeof title === 'string') rows.push([id, title, savedAt.get(id)]);
+      }
+      try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify(rows.slice(-CACHE_MAX)));
+      } catch { /* sin espacio: no pasa nada */ }
+    }, 3000);
+  }
+
   function pump() {
     while (active < 4 && queue.length) {
       const { id, resolve } = queue.shift();
@@ -353,6 +388,10 @@
         .catch(() => null)
         .then((t) => {
           titleCache.set(id, t);
+          if (t) {
+            savedAt.set(id, Date.now());
+            saveCache();
+          }
           resolve(t);
           active--;
           pump();
@@ -565,16 +604,14 @@
 
   function addHistoryEntries() {
     if (!CONFIG.historyEntry) return;
-    const subsSel = `a[href="${SUBS}"]`;
-
-    const mini = document.querySelector(`ytd-mini-guide-renderer ytd-mini-guide-entry-renderer:has(${subsSel})`);
-    if (mini && !mini.parentElement.querySelector(':scope > .ytlite-mini-entry')) {
-      mini.after(makeHistoryEntry('ytlite-mini-entry'));
+    // Consultas directas (sin :has) y solo mientras falte alguna de las dos entradas.
+    if (!document.querySelector('.ytlite-mini-entry')) {
+      const mini = document.querySelector(`ytd-mini-guide-renderer a[href="${SUBS}"]`)?.closest('ytd-mini-guide-entry-renderer');
+      mini?.after(makeHistoryEntry('ytlite-mini-entry'));
     }
-
-    const full = document.querySelector(`ytd-guide-renderer ytd-guide-entry-renderer:has(${subsSel})`);
-    if (full && !full.parentElement.querySelector(':scope > .ytlite-guide-entry')) {
-      full.after(makeHistoryEntry('ytlite-guide-entry'));
+    if (!document.querySelector('.ytlite-guide-entry')) {
+      const full = document.querySelector(`ytd-guide-renderer a[href="${SUBS}"]`)?.closest('ytd-guide-entry-renderer');
+      full?.after(makeHistoryEntry('ytlite-guide-entry'));
     }
 
     const here = location.pathname === HISTORY;
@@ -630,5 +667,19 @@
     if (e.target instanceof HTMLVideoElement) applyPlayer();
   }, true);
 
-  new MutationObserver(scheduleScan).observe(document.documentElement, { childList: true, subtree: true });
+  loadCache();
+
+  // Solo se revisa la página cuando cambia algo fuera del reproductor: el reproductor
+  // (contador de tiempo, barra de progreso…) cambia varias veces por segundo mientras
+  // se ve un vídeo y no afecta a nada de lo que hace la extensión.
+  new MutationObserver((records) => {
+    if (scanTimer) return;
+    const player = getPlayer();
+    for (const r of records) {
+      if (r.addedNodes.length && !(player && player.contains(r.target))) {
+        scheduleScan();
+        return;
+      }
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true });
 })();

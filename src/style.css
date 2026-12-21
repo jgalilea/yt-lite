@@ -1,90 +1,114 @@
-/* YT Lite — todo lo que se puede resolver solo con CSS (lo más ligero y robusto). */
+/* YT Lite — todo lo que se puede resolver solo con CSS (lo más ligero y robusto).
+ *
+ * Rendimiento: los selectores :has() son los más caros de recalcular, así que hay
+ * uno solo por tipo de contenedor, con todas las condiciones juntas. Para recuperar
+ * algo, quita su línea (y su comentario) del bloque correspondiente. */
 
-/* ===== Shorts (inicio, suscripciones, búsqueda, barra lateral, canales, menú) ===== */
+/* =====================================================================
+ * 1. Elementos que se ocultan enteros (selectores simples, coste mínimo)
+ * ===================================================================== */
+/* Shorts */
 ytd-reel-shelf-renderer,
 ytd-rich-shelf-renderer[is-shorts],
-ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
-ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
-ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model-v2),
-grid-shelf-view-model:has(ytm-shorts-lockup-view-model),
-grid-shelf-view-model:has(ytm-shorts-lockup-view-model-v2),
 ytm-shorts-lockup-view-model,
 ytm-shorts-lockup-view-model-v2,
-ytd-rich-item-renderer:has(a[href^="/shorts/"]),
-ytd-video-renderer:has(a[href^="/shorts/"]),
-ytd-grid-video-renderer:has(a[href^="/shorts/"]),
-ytd-compact-video-renderer:has(a[href^="/shorts/"]),
-yt-lockup-view-model:has(a[href^="/shorts/"]),
-ytd-notification-renderer:has(a[href^="/shorts/"]),
-ytd-guide-entry-renderer:has(a[title="Shorts"]),
-ytd-guide-entry-renderer:has(a[href^="/shorts"]),
 ytd-mini-guide-entry-renderer[aria-label="Shorts"],
-ytd-mini-guide-entry-renderer:has([aria-label="Shorts"]),
-ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
-ytd-mini-guide-entry-renderer:has(a[href^="/shorts"]),
-yt-tab-shape[tab-title="Shorts"] {
-  display: none !important;
-}
-
-/* ===== Social: publicaciones de la comunidad, Hype, membresías ===== */
+yt-tab-shape[tab-title="Shorts"],
+/* Social: publicaciones de la comunidad, Hype, membresías */
 ytd-post-renderer,
 ytd-backstage-post-thread-renderer,
-ytd-rich-item-renderer:has(ytd-post-renderer),
-ytd-rich-section-renderer:has(ytd-post-renderer),
-ytd-rich-section-renderer:has(ytd-backstage-post-thread-renderer),
+ytd-engagement-panel-section-list-renderer[target-id*="hype" i],
+#sponsor-button,
+ytd-membership-offer-renderer,
 yt-tab-shape[tab-title="Publicaciones"],
 yt-tab-shape[tab-title="Comunidad"],
 yt-tab-shape[tab-title="Posts"],
 yt-tab-shape[tab-title="Community"],
-ytd-engagement-panel-section-list-renderer[target-id*="hype" i],
-#sponsor-button,
-ytd-membership-offer-renderer,
-ytd-rich-section-renderer:has(ytd-membership-offer-renderer) {
-  display: none !important;
-}
-
-/* ===== Compras: productos, merchandising, entradas, pestaña Tienda ===== */
+/* Compras: productos, merchandising, entradas, pestaña Tienda */
 ytd-merch-shelf-renderer,
 ytd-ticket-shelf-renderer,
 ytd-product-list-header-renderer,
 ytd-engagement-panel-section-list-renderer[target-id*="shopping" i],
 ytd-engagement-panel-section-list-renderer[target-id*="product" i],
 yt-tab-shape[tab-title="Tienda"],
-yt-tab-shape[tab-title="Store"] {
-  display: none !important;
-}
-
-/* ===== Juegos (Playables) ===== */
-ytd-rich-section-renderer:has(a[href^="/playables"]),
-ytd-guide-entry-renderer:has(a[href^="/playables"]),
-ytd-mini-guide-entry-renderer:has(a[href^="/playables"]) {
-  display: none !important;
-}
-
-/* ===== Menú lateral: "Explorar", "Más de YouTube" y pie de enlaces legales ===== */
-ytd-guide-section-renderer:has(a[href^="/feed/trending"]),
-ytd-guide-section-renderer:has(a[href^="/gaming"]),
-ytd-guide-section-renderer:has(a[href^="https://studio.youtube.com"]),
-ytd-guide-section-renderer:has(a[href^="https://music.youtube.com"]),
-ytd-guide-renderer #footer {
-  display: none !important;
-}
-
-/* ===== Búsqueda por voz ===== */
+yt-tab-shape[tab-title="Store"],
+/* Mixes */
+ytd-radio-renderer,
+ytd-compact-radio-renderer,
+/* Botón Descargar (Compartir, Clip, Gracias, Hype y Unirse los oculta el JS por texto) */
+ytd-download-button-renderer,
+/* Búsqueda por voz */
 #voice-search-button,
-ytd-masthead #voice-search-button {
+/* Pie de enlaces legales del menú lateral */
+ytd-guide-renderer #footer,
+/* Chat de directos */
+#chat-container,
+ytd-live-chat-frame,
+/* Barra de categorías (excepto el orden de los canales: Recientes/Populares) */
+ytd-browse:not([page-subtype="channels"]) ytd-feed-filter-chip-bar-renderer,
+ytd-search-header-renderer yt-chip-cloud-renderer,
+yt-related-chip-cloud-renderer,
+/* Tarjetas finales, tarjetas informativas y cuadrícula al terminar el vídeo */
+.ytp-ce-element,
+.ytp-cards-teaser,
+.ytp-cards-button,
+.videowall-endscreen,
+.ytp-endscreen-content,
+.ytp-fullscreen-grid,
+.ytp-pause-overlay {
   display: none !important;
 }
 
-/* ===== Botón "Gracias" (Super Thanks). El JS cubre además el menú "…" ===== */
-ytd-watch-metadata yt-button-view-model:has(button[aria-label="Gracias"]),
-ytd-watch-metadata yt-button-view-model:has(button[aria-label="Thanks"]),
-ytd-watch-metadata ytd-button-renderer:has(button[aria-label="Gracias"]),
-ytd-watch-metadata ytd-button-renderer:has(button[aria-label="Thanks"]) {
+/* =====================================================================
+ * 2. Contenedores que se ocultan según lo que contienen (un :has por tipo)
+ * ===================================================================== */
+
+/* Vídeos del feed (inicio, suscripciones, canales) */
+ytd-rich-item-renderer:has(
+  a[href^="/shorts/"],      /* Shorts */
+  ytd-post-renderer,        /* publicaciones */
+  a[href*="list=RD"]        /* Mixes */
+),
+/* Vídeos en formato nuevo (barra lateral, búsqueda, feeds) */
+yt-lockup-view-model:has(
+  a[href^="/shorts/"],      /* Shorts */
+  a[href*="list=RD"]        /* Mixes */
+),
+/* Vídeos en formato antiguo (búsqueda, barra lateral, cuadrícula, notificaciones) */
+ytd-video-renderer:has(a[href^="/shorts/"]),
+ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+ytd-notification-renderer:has(a[href^="/shorts/"]),
+/* Estanterías del inicio */
+ytd-rich-section-renderer:has(
+  ytd-rich-shelf-renderer[is-shorts],   /* Shorts */
+  ytm-shorts-lockup-view-model,         /* Shorts */
+  ytm-shorts-lockup-view-model-v2,      /* Shorts */
+  ytd-post-renderer,                    /* publicaciones */
+  ytd-backstage-post-thread-renderer,   /* publicaciones */
+  ytd-membership-offer-renderer,        /* membresías */
+  a[href^="/playables"]                 /* juegos */
+),
+grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-model-v2),
+/* Menú lateral desplegado: Shorts y juegos */
+ytd-guide-entry-renderer:has(a[title="Shorts"], a[href^="/shorts"], a[href^="/playables"]),
+/* Menú lateral compacto: Shorts y juegos */
+ytd-mini-guide-entry-renderer:has([aria-label="Shorts"], a[title="Shorts"], a[href^="/shorts"], a[href^="/playables"]),
+/* Secciones "Explorar" y "Más de YouTube" del menú lateral */
+ytd-guide-section-renderer:has(
+  a[href^="/feed/trending"],
+  a[href^="/gaming"],
+  a[href^="https://studio.youtube.com"],
+  a[href^="https://music.youtube.com"]
+) {
   display: none !important;
 }
 
-/* ===== Entrada "Historial" en el menú lateral ===== */
+/* =====================================================================
+ * 3. Estilos de lo que añade la extensión
+ * ===================================================================== */
+
+/* Entrada "Historial" en el menú lateral */
 .ytlite-mini-entry {
   display: flex;
   flex-direction: column;
@@ -112,11 +136,11 @@ ytd-watch-metadata ytd-button-renderer:has(button[aria-label="Thanks"]) {
   text-decoration: none;
 }
 .ytlite-mini-entry:hover,
-.ytlite-guide-entry:hover {
+.ytlite-guide-entry:hover,
+.ytlite-guide-entry.ytlite-active {
   background: var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.1));
 }
 .ytlite-guide-entry.ytlite-active {
-  background: var(--yt-spec-10-percent-layer, rgba(255, 255, 255, 0.1));
   font-weight: 500;
 }
 .ytlite-mini-entry svg,
@@ -127,46 +151,7 @@ ytd-watch-metadata ytd-button-renderer:has(button[aria-label="Thanks"]) {
   fill: currentColor;
 }
 
-/* ===== Tarjetas finales, tarjetas informativas y cuadrícula al terminar ===== */
-.ytp-ce-element,
-.ytp-cards-teaser,
-.ytp-cards-button,
-.videowall-endscreen,
-.ytp-endscreen-content,
-.ytp-fullscreen-grid,
-.ytp-pause-overlay {
-  display: none !important;
-}
-
-/* ===== Botones Compartir / Clip / Descargar (el JS cubre los que van por texto) ===== */
-ytd-download-button-renderer {
-  display: none !important;
-}
-
-/* ===== Barra de categorías (excepto el orden en los canales: Recientes/Populares) ===== */
-ytd-browse:not([page-subtype="channels"]) ytd-feed-filter-chip-bar-renderer,
-ytd-search-header-renderer yt-chip-cloud-renderer,
-yt-related-chip-cloud-renderer {
-  display: none !important;
-}
-
-/* ===== Mixes y listas automáticas ===== */
-ytd-radio-renderer,
-ytd-compact-radio-renderer,
-ytd-rich-item-renderer:has(a[href*="start_radio=1"]),
-ytd-rich-item-renderer:has(a[href*="list=RD"]),
-yt-lockup-view-model:has(a[href*="start_radio=1"]),
-yt-lockup-view-model:has(a[href*="list=RD"]) {
-  display: none !important;
-}
-
-/* ===== Chat de directos ===== */
-#chat-container,
-ytd-live-chat-frame {
-  display: none !important;
-}
-
-/* ===== Botón de velocidad ===== */
+/* Botón de velocidad */
 .ytp-button.ytlite-speed {
   display: inline-flex !important;
   align-items: center;
@@ -180,7 +165,7 @@ ytd-live-chat-frame {
   vertical-align: top;
 }
 
-/* ===== Descripción original ===== */
+/* Descripción original */
 .ytlite-has-desc > :not(.ytlite-desc) {
   display: none !important;
 }
