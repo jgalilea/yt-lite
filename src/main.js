@@ -389,7 +389,7 @@
     if (el.dataset.ytliteId === id && target.textContent.trim() === el.dataset.ytliteTitle) return;
     el.dataset.ytliteId = id;
 
-    const title = await originalTitle(id);
+    const title = (await originalTitle(id))?.trim();
     // El elemento puede haberse reciclado para otro vídeo mientras tanto.
     if (!title || videoIdFrom(a.getAttribute('href')) !== id) return;
     if (target.textContent.trim() !== title) target.textContent = title;
@@ -491,17 +491,40 @@
   // =====================================================================
   // Botón "Gracias" (Super Thanks)
   // =====================================================================
-  // Botones bajo el vídeo y en la cabecera de canales que se ocultan por su texto.
-  const THANKS = /^(gracias|thanks|hype|dar hype|unirse|join|compartir|share|clip|crear clip|descargar|download|descargado|downloaded)$/i;
+  // Botones bajo el vídeo y en la cabecera de canales que se ocultan por su texto
+  // o, si solo tienen icono (p. ej. Compartir), por su aria-label.
+  const THANKS = /^(gracias|thanks|hype\w*|dar hype|unirse|join|compartir|share|clip|crear clip|descargar|download|descargado|downloaded)(\s|$)/i;
+  const CLICKABLE = ':is(button, a, [role="button"])';
+  const ACTION_ITEM = '#top-level-buttons-computed > *, #flexible-item-buttons > *, yt-flexible-actions-view-model > *';
+
+  function labelOf(el) {
+    const text = el.textContent.trim();
+    if (text) return text;
+    const aria = el.getAttribute('aria-label') || el.querySelector('[aria-label]')?.getAttribute('aria-label');
+    return (aria || '').trim();
+  }
 
   function hideThanks() {
     if (!CONFIG.hideThanks) return;
-    // Botones visibles bajo el vídeo y en la cabecera del canal
-    for (const b of document.querySelectorAll('ytd-watch-metadata #actions button, yt-page-header-view-model button')) {
-      if (THANKS.test(b.textContent.trim())) {
-        const host = b.closest('yt-button-view-model, ytd-button-renderer') || b;
-        host.style.display = 'none';
+    // Botones bajo el vídeo y en la cabecera del canal. Se oculta el elemento entero de
+    // la fila; si YouTube lo reutiliza para otro botón, se vuelve a mostrar.
+    const hide = new Set();
+    for (const c of document.querySelectorAll(
+      `ytd-watch-metadata #actions ${CLICKABLE}, yt-page-header-view-model ${CLICKABLE}`
+    )) {
+      if (!THANKS.test(labelOf(c))) continue;
+      hide.add(c.closest(ACTION_ITEM) || c.closest('yt-button-view-model, ytd-button-renderer') || c);
+    }
+    for (const el of document.querySelectorAll('[data-ytlite-hidden]')) {
+      if (!hide.has(el)) {
+        el.style.display = '';
+        delete el.dataset.ytliteHidden;
       }
+    }
+    for (const el of hide) {
+      if (el.dataset.ytliteHidden) continue;
+      el.style.display = 'none';
+      el.dataset.ytliteHidden = '1';
     }
     // Opción dentro del menú "…" (los elementos del menú se reutilizan: se recalcula siempre)
     for (const item of document.querySelectorAll(
