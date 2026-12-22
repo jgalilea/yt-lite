@@ -5,7 +5,7 @@
   <p><a href="#install"><strong>Install</strong></a> · <a href="#configuration">Configuration</a> · <a href="#limitations">Limitations</a></p>
 </div>
 
-YT Lite is a small Manifest V3 browser extension for Brave and other Chromium browsers. It replaces a general-purpose extension like Enhancer for YouTube (about 1.8 MB) with only the tweaks that are always wanted: about 39 KB in total, icons included, with no dependencies, no build step and no extension permissions beyond running on `www.youtube.com`.
+YT Lite is a small Manifest V3 browser extension for Brave and other Chromium browsers. It replaces a general-purpose extension like Enhancer for YouTube (about 1.8 MB) with only the tweaks that are always wanted: about 42 KB in total, icons included, with no dependencies, no build step and no extension permissions beyond running on `www.youtube.com`.
 
 Ads are left to a dedicated blocker (uBlock Origin or Brave Shields) and sponsor segments to SponsorBlock, so YT Lite doesn't duplicate them.
 
@@ -24,7 +24,7 @@ Ads are left to a dedicated blocker (uBlock Origin or Brave Shields) and sponsor
 
 - **Subscriptions is the home page**, as a plain newest-first list without the "Más relevantes" (Most relevant) shelf. Opening `youtube.com` or clicking the logo takes you there. The "Inicio" (Home) entry in the side menu still opens the regular home feed.
 - **Channels open on their Videos tab** when you click a channel name or avatar.
-- **"Historial" (History) entry** in the side menu, right below Subscriptions, in both the compact and the expanded menu.
+- **"Historial" (History) button** in the compact side menu, right below Subscriptions, matching the other icons (its name shows on hover). The expanded menu already has History inside the "Tú" (You) group, so it is only added there if YouTube doesn't show one.
 - **Shorts links open as normal videos** (`/shorts/ID` becomes `/watch?v=ID`).
 
 ### Layout
@@ -38,10 +38,10 @@ Ads are left to a dedicated blocker (uBlock Origin or Brave Shields) and sponsor
 | Shorts | Shelves, Shorts in feeds and search, the menu entry and the channel tab |
 | Social | Community posts, Hype (button and feed badges), "Unirse" (Join), "Gracias" (Thanks), membership offers, live chat |
 | Shopping | Products, merch, tickets and the channel "Tienda" (Store) tab |
-| Below the video | "Compartir" (Share), "Clip" and "Descargar" (Download); only like/dislike and Save remain |
+| Below the video | "Compartir" (Share), "Clip" and "Descargar" (Download), also from the "…" menu; like/dislike, Save, "Preguntar" (Ask) and "…" remain |
 | Player | End-screen cards, info cards and the suggestions grid at the end of a video |
 | Feeds | The category chip bar, Mixes and auto-generated playlists, Playables (games) |
-| Header and menu | Voice search, the "Explore" and "More from YouTube" sections and the legal footer |
+| Header and menu | Voice search, and the side menu's "Más" (More) group: Explore links (music, live, gaming, podcasts…), "More from YouTube" (Premium, Music, Kids…), games and channel memberships. On older menu layouts, the Explore and More from YouTube sections and the legal footer |
 
 Comments are left alone. The sort chips on a channel's Videos tab (Latest, Popular, Oldest) are kept, because they are useful.
 
