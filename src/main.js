@@ -624,7 +624,12 @@
         mini.after(entry);
       }
     }
-    if (!document.querySelector('.ytlite-guide-entry')) {
+    // Menú desplegado: el actual ya trae "Historial" dentro del grupo "Tú"; solo se
+    // añade si YouTube no lo muestra.
+    const nativeHistory = document.querySelector(`ytd-guide-renderer a[href="${HISTORY}"]:not(.ytlite-guide-entry)`);
+    if (nativeHistory) {
+      document.querySelector('.ytlite-guide-entry')?.remove();
+    } else if (!document.querySelector('.ytlite-guide-entry')) {
       const full = document.querySelector(`ytd-guide-renderer a[href="${SUBS}"]`)?.closest('ytd-guide-entry-renderer');
       full?.after(makeHistoryEntry('ytlite-guide-entry'));
     }

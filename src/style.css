@@ -96,8 +96,13 @@ grid-shelf-view-model:has(ytm-shorts-lockup-view-model, ytm-shorts-lockup-view-m
 ytd-guide-entry-renderer:has(a[title="Shorts"], a[href^="/shorts"], a[href^="/playables"]),
 /* Menú lateral compacto: Shorts y juegos */
 ytd-mini-guide-entry-renderer:has([aria-label="Shorts"], a[title="Shorts"], a[href^="/shorts"], a[href^="/playables"]),
-/* Secciones "Explorar" y "Más de YouTube" del menú lateral */
-ytd-guide-section-renderer:has(
+/* Menú lateral actual: grupo desplegable "Más" (Explorar + Más de YouTube + juegos
+ * + membresías). Ojo: ahora todo el menú va dentro de UNA sola sección, así que no
+ * se puede ocultar por sección sin vaciar el menú entero. */
+ytd-guide-collapsible-section-entry-renderer:has(a[href^="https://music.youtube.com"]),
+/* Menú lateral antiguo: secciones "Explorar" y "Más de YouTube" (solo si no
+ * contienen grupos desplegables, para no ocultar nunca el menú completo) */
+ytd-guide-section-renderer:not(:has(ytd-guide-collapsible-section-entry-renderer)):has(
   a[href^="/feed/trending"],
   a[href^="/gaming"],
   a[href^="https://studio.youtube.com"],
