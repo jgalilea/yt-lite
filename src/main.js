@@ -1,4 +1,4 @@
-// YT Lite — se ejecuta en el "MAIN world" para poder usar la API interna del reproductor.
+// Stillwatch — se ejecuta en el "MAIN world" para poder usar la API interna del reproductor.
 (() => {
   'use strict';
 
@@ -164,7 +164,7 @@
   }
 
   function updateSpeedLabel() {
-    const btn = document.querySelector('#movie_player .ytlite-speed');
+    const btn = document.querySelector('#movie_player .stillwatch-speed');
     if (btn) btn.textContent = fmtSpeed(userSpeed);
   }
 
@@ -257,9 +257,9 @@
     const ref = controls.querySelector('.ytp-size-button');
     const insert = (btn) => (ref ? ref.before(btn) : controls.prepend(btn));
 
-    if (!controls.querySelector('.ytlite-speed')) {
+    if (!controls.querySelector('.stillwatch-speed')) {
       const btn = document.createElement('button');
-      btn.className = 'ytp-button ytlite-speed';
+      btn.className = 'ytp-button stillwatch-speed';
       btn.title = `Velocidad — rueda: ±${CONFIG.speedStep} · clic: 1× / ${fmtSpeed(CONFIG.speed)}`;
       btn.setAttribute('aria-label', 'Velocidad de reproducción');
       btn.textContent = fmtSpeed(userSpeed);
@@ -274,8 +274,8 @@
       insert(btn);
     }
 
-    if (CONFIG.pip && document.pictureInPictureEnabled && !controls.querySelector('.ytlite-pip')) {
-      const btn = makePlayerButton('ytlite-pip', 'Imagen en imagen',
+    if (CONFIG.pip && document.pictureInPictureEnabled && !controls.querySelector('.stillwatch-pip')) {
+      const btn = makePlayerButton('stillwatch-pip', 'Imagen en imagen',
         'M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z',
         ref);
       btn.addEventListener('click', async () => {
@@ -344,7 +344,7 @@
 
   // Caché persistente (localStorage de youtube.com) para no repetir peticiones entre
   // recargas. Caduca a los 3 días por si el creador cambia el título.
-  const CACHE_KEY = 'ytlite-titles';
+  const CACHE_KEY = 'stillwatch-titles';
   const CACHE_MAX = 1500;
   const CACHE_TTL = 3 * 864e5;
   const savedAt = new Map(); // videoId -> marca de tiempo
@@ -353,6 +353,7 @@
   function loadCache() {
     if (!CONFIG.originalTitles) return;
     try {
+      localStorage.removeItem('ytlite-titles'); // caché del nombre anterior del proyecto (YT Lite)
       const now = Date.now();
       for (const [id, title, ts] of JSON.parse(localStorage.getItem(CACHE_KEY) || '[]')) {
         if (now - ts < CACHE_TTL) {
@@ -425,14 +426,14 @@
     const id = a && videoIdFrom(a.getAttribute('href'));
     if (!id) return;
     const target = el.matches('a') ? (el.querySelector('yt-formatted-string, .yt-core-attributed-string') || el) : el;
-    if (el.dataset.ytliteId === id && target.textContent.trim() === el.dataset.ytliteTitle) return;
-    el.dataset.ytliteId = id;
+    if (el.dataset.stillwatchId === id && target.textContent.trim() === el.dataset.stillwatchTitle) return;
+    el.dataset.stillwatchId = id;
 
     const title = (await originalTitle(id))?.trim();
     // El elemento puede haberse reciclado para otro vídeo mientras tanto.
     if (!title || videoIdFrom(a.getAttribute('href')) !== id) return;
     if (target.textContent.trim() !== title) target.textContent = title;
-    el.dataset.ytliteTitle = title;
+    el.dataset.stillwatchTitle = title;
     if (a.hasAttribute('title')) a.title = title;
   }
 
@@ -468,24 +469,24 @@
   }
 
   function clearDesc() {
-    document.querySelectorAll('.ytlite-desc').forEach((n) => n.remove());
-    document.querySelectorAll('.ytlite-has-desc').forEach((n) => n.classList.remove('ytlite-has-desc'));
+    document.querySelectorAll('.stillwatch-desc').forEach((n) => n.remove());
+    document.querySelectorAll('.stillwatch-has-desc').forEach((n) => n.classList.remove('stillwatch-has-desc'));
   }
 
   function fixDescription(vid, text) {
     if (!text) return;
     const hosts = document.querySelectorAll('ytd-watch-metadata #description-inline-expander yt-attributed-string');
     for (const host of hosts) {
-      const mine = host.querySelector(':scope > .ytlite-desc');
+      const mine = host.querySelector(':scope > .stillwatch-desc');
       if (mine?.dataset.vid === vid) continue;
       mine?.remove();
       // No se borra el contenido de YouTube (rompería su render); se oculta por CSS.
       const span = document.createElement('span');
-      span.className = 'ytlite-desc';
+      span.className = 'stillwatch-desc';
       span.dataset.vid = vid;
       span.append(buildDesc(text, vid));
       host.append(span);
-      host.classList.add('ytlite-has-desc');
+      host.classList.add('stillwatch-has-desc');
     }
   }
 
@@ -517,7 +518,7 @@
     const orig = d.shortDescription || '';
     if (!metaTranslated && orig) {
       const host = document.querySelector('ytd-watch-metadata #description-inline-expander yt-attributed-string');
-      const visible = host && [...host.children].filter((n) => !n.classList.contains('ytlite-desc'));
+      const visible = host && [...host.children].filter((n) => !n.classList.contains('stillwatch-desc'));
       const shownDesc = visible?.map((n) => n.textContent).join('') || '';
       if (shownDesc && !normDesc(orig).startsWith(normDesc(shownDesc).slice(0, 120))) metaTranslated = true;
     }
@@ -560,16 +561,16 @@
     for (const b of document.querySelectorAll(HYPE_BADGE)) {
       if (/hype/i.test(b.textContent)) hide.add(b);
     }
-    for (const el of document.querySelectorAll('[data-ytlite-hidden]')) {
+    for (const el of document.querySelectorAll('[data-stillwatch-hidden]')) {
       if (!hide.has(el)) {
         el.style.display = '';
-        delete el.dataset.ytliteHidden;
+        delete el.dataset.stillwatchHidden;
       }
     }
     for (const el of hide) {
-      if (el.dataset.ytliteHidden) continue;
+      if (el.dataset.stillwatchHidden) continue;
       el.style.display = 'none';
-      el.dataset.ytliteHidden = '1';
+      el.dataset.stillwatchHidden = '1';
     }
     // Opción dentro del menú "…" (los elementos del menú se reutilizan: se recalcula siempre)
     for (const item of document.querySelectorAll(
@@ -611,32 +612,32 @@
   function addHistoryEntries() {
     if (!CONFIG.historyEntry) return;
     // Consultas directas (sin :has) y solo mientras falte alguna de las dos entradas.
-    if (!document.querySelector('.ytlite-mini-entry')) {
+    if (!document.querySelector('.stillwatch-mini-entry')) {
       const mini = document.querySelector(`ytd-mini-guide-renderer a[href="${SUBS}"]`)?.closest('ytd-mini-guide-entry-renderer');
       if (mini) {
-        const entry = makeHistoryEntry('ytlite-mini-entry');
+        const entry = makeHistoryEntry('stillwatch-mini-entry');
         // Menú compacto nuevo: solo iconos (el texto va en un tooltip). Se copia el formato
         // de las entradas vecinas para quedar alineado.
         const label = mini.querySelector('.title');
         if (label && (label.hidden || getComputedStyle(label).display === 'none')) {
-          entry.classList.add('ytlite-icon-only');
+          entry.classList.add('stillwatch-icon-only');
         }
         mini.after(entry);
       }
     }
     // Menú desplegado: el actual ya trae "Historial" dentro del grupo "Tú"; solo se
     // añade si YouTube no lo muestra.
-    const nativeHistory = document.querySelector(`ytd-guide-renderer a[href="${HISTORY}"]:not(.ytlite-guide-entry)`);
+    const nativeHistory = document.querySelector(`ytd-guide-renderer a[href="${HISTORY}"]:not(.stillwatch-guide-entry)`);
     if (nativeHistory) {
-      document.querySelector('.ytlite-guide-entry')?.remove();
-    } else if (!document.querySelector('.ytlite-guide-entry')) {
+      document.querySelector('.stillwatch-guide-entry')?.remove();
+    } else if (!document.querySelector('.stillwatch-guide-entry')) {
       const full = document.querySelector(`ytd-guide-renderer a[href="${SUBS}"]`)?.closest('ytd-guide-entry-renderer');
-      full?.after(makeHistoryEntry('ytlite-guide-entry'));
+      full?.after(makeHistoryEntry('stillwatch-guide-entry'));
     }
 
     const here = location.pathname === HISTORY;
-    document.querySelectorAll('.ytlite-guide-entry, .ytlite-mini-entry')
-      .forEach((n) => n.classList.toggle('ytlite-active', here));
+    document.querySelectorAll('.stillwatch-guide-entry, .stillwatch-mini-entry')
+      .forEach((n) => n.classList.toggle('stillwatch-active', here));
   }
 
   // =====================================================================
