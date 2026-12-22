@@ -535,6 +535,8 @@
   const THANKS = /^(gracias|thanks|hype\w*|dar hype|unirse|join|compartir|share|clip|crear clip|descargar|download|descargado|downloaded)(\s|$)/i;
   const CLICKABLE = ':is(button, a, [role="button"])';
   const ACTION_ITEM = '#top-level-buttons-computed > *, #flexible-item-buttons > *, yt-flexible-actions-view-model > *';
+  const HYPE_BADGE = ':is(ytd-rich-item-renderer, yt-lockup-view-model, ytd-video-renderer) :is(' +
+    'ytd-badge-supported-renderer, badge-shape, yt-badge-shape, .yt-content-metadata-view-model__metadata-row)';
 
   function labelOf(el) {
     const text = el.textContent.trim();
@@ -553,6 +555,10 @@
     )) {
       if (!THANKS.test(labelOf(c))) continue;
       hide.add(c.closest(ACTION_ITEM) || c.closest('yt-button-view-model, ytd-button-renderer') || c);
+    }
+    // Insignias de Hype en los feeds ("N.º 83 con más hype")
+    for (const b of document.querySelectorAll(HYPE_BADGE)) {
+      if (/hype/i.test(b.textContent)) hide.add(b);
     }
     for (const el of document.querySelectorAll('[data-ytlite-hidden]')) {
       if (!hide.has(el)) {

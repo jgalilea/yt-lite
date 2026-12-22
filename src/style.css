@@ -32,6 +32,8 @@ ytd-engagement-panel-section-list-renderer[target-id*="shopping" i],
 ytd-engagement-panel-section-list-renderer[target-id*="product" i],
 yt-tab-shape[tab-title="Tienda"],
 yt-tab-shape[tab-title="Store"],
+/* Suscripciones: estanterías como "Más relevantes". Solo queda la lista cronológica */
+ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer,
 /* Mixes */
 ytd-radio-renderer,
 ytd-compact-radio-renderer,

@@ -22,7 +22,7 @@ Ads are left to a dedicated blocker (uBlock Origin or Brave Shields) and sponsor
 
 ### Navigation
 
-- **Subscriptions is the home page.** Opening `youtube.com` or clicking the logo takes you there. The "Inicio" (Home) entry in the side menu still opens the regular home feed.
+- **Subscriptions is the home page**, as a plain newest-first list without the "Más relevantes" (Most relevant) shelf. Opening `youtube.com` or clicking the logo takes you there. The "Inicio" (Home) entry in the side menu still opens the regular home feed.
 - **Channels open on their Videos tab** when you click a channel name or avatar.
 - **"Historial" (History) entry** in the side menu, right below Subscriptions, in both the compact and the expanded menu.
 - **Shorts links open as normal videos** (`/shorts/ID` becomes `/watch?v=ID`).
@@ -32,7 +32,7 @@ Ads are left to a dedicated blocker (uBlock Origin or Brave Shields) and sponsor
 | Area | What disappears |
 |---|---|
 | Shorts | Shelves, Shorts in feeds and search, the menu entry and the channel tab |
-| Social | Community posts, Hype, "Unirse" (Join), "Gracias" (Thanks), membership offers, live chat |
+| Social | Community posts, Hype (button and feed badges), "Unirse" (Join), "Gracias" (Thanks), membership offers, live chat |
 | Shopping | Products, merch, tickets and the channel "Tienda" (Store) tab |
 | Below the video | "Compartir" (Share), "Clip" and "Descargar" (Download); only like/dislike and Save remain |
 | Player | End-screen cards, info cards and the suggestions grid at the end of a video |
