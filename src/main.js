@@ -613,7 +613,16 @@
     // Consultas directas (sin :has) y solo mientras falte alguna de las dos entradas.
     if (!document.querySelector('.ytlite-mini-entry')) {
       const mini = document.querySelector(`ytd-mini-guide-renderer a[href="${SUBS}"]`)?.closest('ytd-mini-guide-entry-renderer');
-      mini?.after(makeHistoryEntry('ytlite-mini-entry'));
+      if (mini) {
+        const entry = makeHistoryEntry('ytlite-mini-entry');
+        // Menú compacto nuevo: solo iconos (el texto va en un tooltip). Se copia el formato
+        // de las entradas vecinas para quedar alineado.
+        const label = mini.querySelector('.title');
+        if (label && (label.hidden || getComputedStyle(label).display === 'none')) {
+          entry.classList.add('ytlite-icon-only');
+        }
+        mini.after(entry);
+      }
     }
     if (!document.querySelector('.ytlite-guide-entry')) {
       const full = document.querySelector(`ytd-guide-renderer a[href="${SUBS}"]`)?.closest('ytd-guide-entry-renderer');
