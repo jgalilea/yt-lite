@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "YT Lite",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Ajustes fijos y ligeros para YouTube: 1080p, x1.4, volumen 60%, modo cine, tema oscuro, PiP, títulos y audio originales, suscripciones por defecto y sin Shorts.",
   "icons": {
     "16": "icons/icon-16.png",

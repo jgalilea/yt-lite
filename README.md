@@ -27,6 +27,10 @@ Ads are left to a dedicated blocker (uBlock Origin or Brave Shields) and sponsor
 - **"Historial" (History) entry** in the side menu, right below Subscriptions, in both the compact and the expanded menu.
 - **Shorts links open as normal videos** (`/shorts/ID` becomes `/watch?v=ID`).
 
+### Layout
+
+- **More compact video grid on large screens.** On the home page, Subscriptions and a channel's Videos tab, the number of columns grows with the window width (4 columns from 1390 px, up to 8 from 2590 px), so thumbnails stay around 285–330 px wide instead of stretching. Below 1390 px YouTube's own layout is kept. The breakpoints are in [`src/style.css`](src/style.css).
+
 ### Hidden
 
 | Area | What disappears |
